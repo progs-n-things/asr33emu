@@ -464,7 +464,8 @@ class PapertapePunch():
             self.tape_file.close()
 
         initial_dir = os.path.dirname(self.init_name_path) if self.init_name_path else "."
-        name_path = get_reader_file_selection(self.papertape_viewer, initial_dir=initial_dir)
+# in order to be able to "punch" a tape call the "get_punch_file_selection"
+        name_path = get_punch_file_selection_file_selection(self.papertape_viewer, initial_dir=initial_dir)
 
         if name_path is None:
             return "canceled"
